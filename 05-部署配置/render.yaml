@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: badminton-level-check
+    env: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app.py
+    plan: free
+    autoDeploy: false

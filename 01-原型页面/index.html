@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>羽毛球等级查询</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">羽毛球运动技术等级查询入口</p>
+          <h1>羽毛球等级查询</h1>
+          <p class="hero-text">
+            输入运动员姓名，可在当前页面发起羽毛球项目实时查询。系统将自动同步公开查询接口，并仅展示羽毛球相关等级记录。
+          </p>
+          <p class="hero-note">查询说明：结果按授予时间由近到远排序，仅用于赛事资格核验与信息辅助判断。</p>
+        </div>
+        <div class="hero-panel">
+          <div class="search-card">
+            <label class="field-label" for="athlete-name">运动员姓名</label>
+            <div class="search-row">
+              <input
+                id="athlete-name"
+                name="athlete-name"
+                type="text"
+                placeholder="请输入完整姓名"
+                autocomplete="off"
+              />
+              <button id="search-button" type="button">立即查询</button>
+            </div>
+            <p class="field-hint">支持回车查询。当前结果来自实时接口，并按授予时间由近到远展示。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="section-heading">
+          <h2>查询结果</h2>
+          <p>查询结果将展示等级、授予单位、授予时间及证书编号等信息，便于快速核验参赛资格。</p>
+        </div>
+
+        <div id="result-panel" class="result-panel" aria-live="polite">
+          <div class="empty-state">
+            <p class="empty-title">等待查询</p>
+            <p class="empty-text">输入姓名后即可实时查询羽毛球等级信息。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="result-card-template">
+      <article class="result-card">
+        <div class="result-header">
+          <div>
+            <p class="result-name"></p>
+            <p class="result-meta"></p>
+          </div>
+          <span class="result-badge"></span>
+        </div>
+        <dl class="result-grid">
+          <div>
+            <dt>记录状态</dt>
+            <dd class="result-status"></dd>
+          </div>
+          <div>
+            <dt>羽毛球等级</dt>
+            <dd class="result-level"></dd>
+          </div>
+          <div>
+            <dt>性别</dt>
+            <dd class="result-gender"></dd>
+          </div>
+          <div>
+            <dt>认证单位</dt>
+            <dd class="result-issuer"></dd>
+          </div>
+          <div>
+            <dt>授予时间</dt>
+            <dd class="result-date"></dd>
+          </div>
+          <div>
+            <dt>运动项目</dt>
+            <dd class="result-sport"></dd>
+          </div>
+          <div>
+            <dt>证书编号</dt>
+            <dd class="result-certificate"></dd>
+          </div>
+        </dl>
+        <p class="result-note"></p>
+        <p class="result-source"></p>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
